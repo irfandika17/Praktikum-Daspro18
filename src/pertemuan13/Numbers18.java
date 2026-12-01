@@ -11,7 +11,7 @@ public class Numbers18 {
          myNumbers[2] = new int [1];
      
         for (int i = 0; i < myNumbers.length; i++) { 
-        System.out.println(Arrays.deepToString(myNumbers)); 
+        System.out.println("panjang baris ke-" +(i+1)+ ": " +myNumbers[i].length); 
 
         }
     }
