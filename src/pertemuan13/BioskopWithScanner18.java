@@ -15,7 +15,6 @@ public class BioskopWithScanner18 {
       System.out.println("1. Input data penonton");
       System.out.println("2. Tampilkan daftar penonton");
       System.out.println("3. Exit");
-
       System.out.print("\nMasukkan Menu : ");
       pilihanMenu=Tezzar.nextInt();
       Tezzar.nextLine();
@@ -25,13 +24,20 @@ public class BioskopWithScanner18 {
     while (true) {
         System.out.print("masukkan nama : ");
         nama = Tezzar.nextLine();
-        System.out.print("masukkan baris : ");
-        baris = Tezzar.nextInt();
-       System.out.print("masukkan kolom : ");
-       kolom = Tezzar.nextInt();
-       Tezzar.nextLine();
-       
-       penonton[baris - 1][kolom - 1] = nama;
+      while (true) {
+         System.out.print("masukkan baris : ");
+         baris = Tezzar.nextInt();
+         System.out.print("masukkan kolom : ");
+         kolom = Tezzar.nextInt();
+
+         if (baris >=1 && baris <=4 && kolom >=1 && kolom <=2) {
+            penonton[baris-1][kolom-1] = nama;
+            break;
+         } else {
+            System.out.println("jumlah baris dan kolom tidak valid ");
+         }
+      }
+        Tezzar.nextLine();
 
        System.out.print("input penonton lainnya? (y/n): ");
        pilihan = Tezzar.nextLine();
