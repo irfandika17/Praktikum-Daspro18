@@ -60,7 +60,17 @@ public class BioskopWithScanner18 {
       System.out.println("DAFTAR MENU PENONTON :");
 
       for (int i = 0; i < penonton.length; i++) {
-          System.out.println("penonton pada baris ke-" + (i+1) + ": " + String.join("," , penonton[i]));
+          String [] tampilKolom = new String[penonton[i].length];
+          for (int j = 0; j < penonton[i].length; j++) {
+            if (penonton[i][j] == null) {
+               tampilKolom[j] = "***";
+
+            } else {
+               tampilKolom[j] = penonton[i][j];
+            }
+            
+          }
+          System.out.println("penonton pada baris ke-" + (i+1) + ": " + String.join("," , tampilKolom));
       }
       
     } else if (pilihanMenu == 3) {
