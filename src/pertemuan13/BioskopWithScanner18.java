@@ -31,8 +31,14 @@ public class BioskopWithScanner18 {
          kolom = Tezzar.nextInt();
 
          if (baris >=1 && baris <=4 && kolom >=1 && kolom <=2) {
-            penonton[baris-1][kolom-1] = nama;
-            break;
+            if (penonton[baris-1][kolom-1] !=null) {
+               System.out.println("kursi yang dipilih sudah terisi");
+               
+            } else {
+               penonton[baris-1][kolom-1] = nama;
+               break;
+            }
+            
          } else {
             System.out.println("jumlah baris dan kolom tidak valid ");
          }
