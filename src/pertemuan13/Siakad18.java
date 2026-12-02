@@ -4,7 +4,13 @@ public class Siakad18 {
     public static void main(String[] args) {
         
         Scanner Tezzar = new Scanner(System.in);
-        int[][] nilai = new int [4][3];
+       
+        System.out.print("masukkan jumlah mahasiswa : ");
+        int jumlahMahasiswa = Tezzar.nextInt();
+        System.out.print("masukkan jumlah mata kuliah : ");
+        int jumlahMatkul = Tezzar.nextInt();
+
+         int[][] nilai = new int [jumlahMahasiswa][jumlahMatkul];
 
         for (int i = 0; i < nilai.length; i++) { 
         System.out.println("Input nilai mahasiswa ke-" + (i + 1)); 
