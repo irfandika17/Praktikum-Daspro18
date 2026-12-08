@@ -3,46 +3,15 @@ package pertemuan14;
 import java.util.Scanner;
 
 public class Kafe18 {
-    public static void menu (String namaPelanggan, Boolean isMember, int jamKunjung) { 
-      System.out.println("selamat datang, " + namaPelanggan + "!");
-
-      if (isMember) {
-         System.out.println("anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-         
-      }
-      
-      if (jamKunjung>=14 && jamKunjung <=16) {
-         System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-         
-      }
-
-    System.out.println("======== MENU RESTO KAFE ========");
-    System.out.println("1. Kopi Hitam - Rp 15,000");
-    System.out.println("2. Cappuccino - Rp 20,000");
-    System.out.println("3. Latte - Rp 22,000");
-    System.out.println("4. Teh Tarik - Rp 12,000");
-    System.out.println("5. Roti Bakar - Rp 10,000");
-    System.out.println("6. Mie Goreng - Rp 18,000");
-    System.out.println("=================================");
-    System.out.println("Silahkan pilih menu yang anda inginkan. ");
+    public static void ubahNama (String nama) { 
+      nama = "Tamu";
+      System.out.println("di dalam fungsi : " + nama);
 
    }
     public static void main(String[] args) {
-     
-      Scanner Tezzar = new Scanner(System.in);
-
-      System.out.print("masukkan nama pelanggan : ");
-      String namaPelanggan = Tezzar.nextLine();
-
-      System.out.print("apakah member (y/n) : ");
-      String statusMember = Tezzar.nextLine();
-      boolean isMember = statusMember.equalsIgnoreCase("y");
-
-      System.out.print("masukkan jam kunjung : ");
-      int jamKunjung = Tezzar.nextInt();
-      
-      menu(namaPelanggan, isMember, jamKunjung);
-      
+     String nama = "Andi";
+     ubahNama(nama);
+      System.out.println("di main : " + nama);
    }
    
 }
