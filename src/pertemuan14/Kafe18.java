@@ -22,24 +22,44 @@ public class Kafe18 {
  public static int hitungTotalHarga18 (int pilihanMenu, int banyakItem) { 
      int [] hargaItems = {15000,20000,22000,12000,10000,18000};
 
-     int hargaTotal = hargaItems[pilihanMenu -1] * banyakItem;
-     return hargaTotal;
+     if (pilihanMenu <1 || pilihanMenu >6 ) {
+      System.out.println("menu tidak tersedia");
+      return 0;
+     }
+
+     return hargaItems [pilihanMenu -1] * banyakItem;
    }
     public static void main(String[] args) {
 
       Scanner Tezzar = new Scanner(System.in);
       menu("Andi", true);
 
-      System.out.print("masukkan nomor menu yang ingin anda pesan : ");
-      int pilihanMenu = Tezzar.nextInt();
-      System.out.print("masukkan jumlah item yang ingin dipesan : ");
-      int banyakItem = Tezzar.nextInt();
+      int totalKesuluruhan = 0;
+      String lanjut;
 
-      int totalBayar = hitungTotalHarga18(pilihanMenu, banyakItem);
+      do {
+         System.out.print("masukkan nomor menu yang ingin anda pesan : ");
+         int pilihanMenu = Tezzar.nextInt();
 
-      System.out.println("total harga untuk pesanan anda : Rp" +totalBayar);
+         if (pilihanMenu <1 || pilihanMenu >6) {
+            System.out.println("menu tidak tersedia");
+         } else {
+               System.out.print("masukkan jumlah item yang ingin dipesan : ");
+               int banyakItem = Tezzar.nextInt();
+
+               int subTotal = hitungTotalHarga18(pilihanMenu, banyakItem);
+               totalKesuluruhan += subTotal;
+               System.out.println("total menu ini : Rp " + subTotal);
+            }
+
+         System.out.print("apakah ingin memesan menu lain (y/n) : ");
+         lanjut = Tezzar.next();
+      } while (lanjut.equalsIgnoreCase("y"));
+
+      System.out.println("total keseluruhan untuk pesanan anda : Rp" + totalKesuluruhan);
+
+
    }
    
 }
-
-// int totalBayar = hitungTotalHarga18(pilihanMenu, banyakItem);
+      
