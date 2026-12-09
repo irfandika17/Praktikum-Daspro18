@@ -29,6 +29,22 @@ public class Kafe18 {
 
      return hargaItems [pilihanMenu -1] * banyakItem;
    }
+   public static int hitungDiskon (int total,String kodePromo, Boolean isMember) {
+      int persenDiskon = 0;
+
+      if (kodePromo.equalsIgnoreCase("DISKON50")) {
+         persenDiskon += 50;
+      } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+         persenDiskon += 30;  
+      } else {
+         System.out.println("kode promo invalid");
+      }
+
+      if (isMember) {
+         persenDiskon += 10;
+      }
+      return (total*persenDiskon) / 100;
+   }
     public static void main(String[] args) {
 
       Scanner Tezzar = new Scanner(System.in);
@@ -56,7 +72,16 @@ public class Kafe18 {
          lanjut = Tezzar.next();
       } while (lanjut.equalsIgnoreCase("y"));
 
+      System.out.print("masukkan kode promo : ");
+      String kodePromo = Tezzar.next();
+
+      int besarDiskon = hitungDiskon(totalKesuluruhan,kodePromo,true);
+      int totalBayar = totalKesuluruhan-besarDiskon;
+
+
       System.out.println("total keseluruhan untuk pesanan anda : Rp" + totalKesuluruhan);
+      System.out.println("diskon : Rp : " + besarDiskon);
+      System.out.println("total bayar :   Rp " + totalBayar);
 
 
    }
