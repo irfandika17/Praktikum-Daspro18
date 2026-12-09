@@ -1,35 +1,28 @@
 package pertemuan14;
 import java.util.Scanner;
 public class HitungBalok18 {
-    
+
+    static int kali2(int x) {
+        return x * 2;
+    }
+
+    static int tambah(int a, int b) {
+        return a + b;
+    }
+
+    static void cetak(int n) {
+        for (int i = n; i > 0; i -= 2) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+
     public static void main(String[] args) {
-        Scanner Tezzar = new Scanner(System.in);
+        int a = kali2(3);
+        int b = tambah(a, kali2(1));
 
-        int p, l, t, luas, vol;
-
-        System.out.print("Masukkan panjang:");
-        p = Tezzar.nextInt();
-
-        System.out.print("Masukkan lebar:");
-        l = Tezzar.nextInt();
-
-        System.out.print("Masukkan tinggi:");
-        t = Tezzar.nextInt();
-
-        luas = p * l;
-        System.out.println("Luas persegi panjang adalah = " + luas);
-
-        vol = p * l * t;
-        System.out.println("Volume balok adalah = " + vol);
-       
-    }
-    static int hitungLuas(int pjg, int lb) {
-        int luas = pjg * lb;
-        return luas;
-    }
-     static int hitungVolume(int tinggi, int a, int b) {
-        int volume = hitungLuas(a,b) * tinggi;
-        return volume;
+        cetak(b);
+        cetak(tambah(b, -a) + 1);
     }
 }
-    
+
