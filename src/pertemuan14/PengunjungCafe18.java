@@ -1,19 +1,26 @@
 package pertemuan14;
 
 public class PengunjungCafe18 {
-    static void daftarPengunjung (int nomorMeja, String... namaPengunjung) {
-        System.out.println("nomor meja : " +nomorMeja);
-        System.out.println("daftar nama pengunjung : ");
+    static int hitungTotalBelanja(int... harga) {
+        int total = 0;
 
-
-        for (String nama : namaPengunjung) {
-            System.out.println("~ " + nama);
-
+        for (int nilai : harga) {
+            total += nilai;
         }
+
+        return total;
     }
+
     public static void main(String[] args) {
-       String [] tamu = {"Ali","Budi", "Citra"};
-       daftarPengunjung(3,tamu);
+
+        System.out.println("Total 1 barang: Rp" +
+                hitungTotalBelanja(10000));
+
+        System.out.println("Total 3 barang: Rp" +
+                hitungTotalBelanja(10000, 15000, 20000));
+
+        System.out.println("Total 5 barang: Rp" +
+                hitungTotalBelanja(10000, 15000, 20000, 12000, 18000));
     }
     
 }
