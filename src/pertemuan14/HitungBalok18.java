@@ -1,28 +1,51 @@
 package pertemuan14;
 import java.util.Scanner;
 public class HitungBalok18 {
-
-    static int kali2(int x) {
-        return x * 2;
+    static int hitungLuas(int pjg, int lb) {
+        int luas = pjg * lb;
+        return luas;
     }
-
-    static int tambah(int a, int b) {
-        return a + b;
+    static int hitungVolume(int tinggi, int a, int b) {
+        int volume = hitungLuas(a, b) * tinggi;
+        return volume;
     }
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        int luasPermukaan = 2 * (
+            hitungLuas(p, l) +
+            hitungLuas(p, t) +
+            hitungLuas(l, t)
+        );
 
-    static void cetak(int n) {
-        for (int i = n; i > 0; i -= 2) {
-            System.out.print(i + " ");
-        }
-        System.out.println();
+        return luasPermukaan;
     }
 
     public static void main(String[] args) {
-        int a = kali2(3);
-        int b = tambah(a, kali2(1));
+        Scanner Tezzar = new Scanner(System.in);
 
-        cetak(b);
-        cetak(tambah(b, -a) + 1);
+        int p, l, t, luasPermukaan, vol;
+
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Balok ke-" + i);
+
+            System.out.print("Masukkan panjang: ");
+            p = Tezzar.nextInt();
+
+            System.out.print("Masukkan lebar: ");
+            l = Tezzar.nextInt();
+
+            System.out.print("Masukkan tinggi: ");
+            t = Tezzar.nextInt();
+
+            luasPermukaan = hitungLuasPermukaanBalok(p, l, t);
+            vol = hitungVolume(t, p, l);
+
+            System.out.println("Luas permukaan balok = " + luasPermukaan);
+            System.out.println("Volume balok = " + vol);
+        }
+
+       
     }
 }
+    
 
+ 
